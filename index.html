@@ -8,6 +8,19 @@
 <title>Upload your track · Kuro</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=62">
+<style>html{background:#151418}body{transition:opacity .35s ease}html.loading body{opacity:0}</style>
+<script>
+// show the page once its images and fonts are ready, and never wait more than 5 seconds
+(function () {
+  var root = document.documentElement, show = function () { root.classList.remove('loading'); };
+  root.classList.add('loading');
+  setTimeout(show, 5000);
+  addEventListener('DOMContentLoaded', function () {
+    var images = Array.prototype.map.call(document.images, function (i) { return i.decode().catch(function () {}); });
+    Promise.all(images.concat(document.fonts.ready)).then(show);
+  });
+})();
+</script>
 </head>
 <body>
 <header class="header">
