@@ -641,3 +641,6 @@ body::after{content:"";position:fixed;inset:-100px;z-index:-1;pointer-events:non
 .person .del{position:absolute;top:-3px;right:0;width:28px;height:28px;display:grid;place-items:center;padding:0;background:none;border:0;border-radius:50%;color:#ffffff99}
 .person .del:hover{background:#c6adff1f;color:var(--text)}
 #send:disabled{pointer-events:none}
+
+/* a tiny blurred preview shows while the photo loads */
+.art{background:url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBQCdASoQACwAPs1SokunpKMhtVgIAPAZiWYAxyaDLprAMMEz8pR/AJH6Tycpo+1bN/edx0AA/vylqCsERKuKnvW7I2CMrEWRF7+cAgMaupWrzl5K0Ph4MMa2SW0jKbvUlI0qqulvgfzlouiu1ostieMjC/IHqITstBRRayLJ+CLJ+uwg7Vu72pc+jnPccr4TtgkQdjihShR1hW2p8QazKUY+42U0EK5MOhH6/vQnaYXu8y1GnUB5h9ZUnk37TdicOV9EiXZwh5dpDPRoDc4Tol8fftd4bQLxkjZfA3CJLTQROsAAAA==) bottom/cover;border-radius:var(--radius)}
