@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload your track · Kuro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=61">
+</head>
+<body>
+<header class="header">
+    <nav class="nav" aria-label="Main">
+      <img class="logo" src="assets/logo.webp" alt="Kuro">
+      <p class="navmsg" aria-hidden="true">Send us your sound</p>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navmenu"><i></i><i></i><i></i></button>
+      <div class="navmenu" id="navmenu" inert><div class="navclip">
+        <ul>
+          <li style="--n:0"><a href="#" class="row"><i class="px"></i><span>Releases</span></a></li>
+          <li style="--n:1"><button type="button" class="row" id="more" aria-expanded="false" aria-controls="sub"><i class="px"></i><span>What we do</span><i class="plus"></i></button>
+            <div class="sub" id="sub" inert><div><a href="#" class="row child">Music</a><a href="#" class="row child">Short films</a></div></div></li>
+          <li style="--n:2"><a href="#" class="row"><i class="px"></i><span>Artists</span></a></li>
+          <li style="--n:3"><a href="#" class="row"><i class="px"></i><span>About Kuro</span></a></li>
+          <li style="--n:4"><a href="#" class="row"><i class="px"></i><span>Contact</span></a></li>
+        </ul>
+        <div class="ctas"><a href="#" class="cta line">Submission guidelines</a><a href="#" class="cta">Contact us</a><a href="#" class="cta" data-submit>Submit a track</a></div>
+      </div></div>
+    </nav>
+  </header>
+<main class="page">
+  <form class="card" id="form" novalidate>
+    <div class="art"><img src="assets/art.webp" alt=""></div>
+    <div class="panel">
+      <ol class="steps">
+        <li class="active"><span>01</span><b>Upload</b></li>
+        <li><span>02</span><b>Details</b></li>
+        <li><span>03</span><b>Review</b></li>
+      </ol>
+      <div class="body" id="stepUpload">
+        <div class="column">
+          <div class="intro">
+            <h1>Upload your track</h1>
+            <p>Add your final mix. We’ll ask for the details next.</p>
+          </div>
+          <div class="drop" id="drop">
+            <div class="drop-inner">
+              <div class="disc"><img src="assets/disc-smooth.webp" alt=""></div>
+              <div class="copy">
+                <p class="title" id="title">Choose a file or drag &amp; drop it here</p>
+                <p class="hint" id="hint">WAV or MP3, up to 200 MB</p>
+              </div>
+              <div class="progress" id="progress" hidden>
+                <div class="track" id="bar" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100"><i id="fill"></i></div>
+                <div class="meta"><span id="percent">0%</span><span id="status" aria-live="polite"></span></div>
+              </div>
+              <button class="btn browse" id="browse" type="button">Browse file</button>
+              <input id="file" name="track" type="file" accept=".wav,.mp3,audio/wav,audio/mpeg" hidden>
+            </div>
+          </div>
+          <button class="btn next" id="next" type="submit" disabled>Next <img src="assets/arrow.svg" alt=""></button>
+        </div>
+      </div>
+<section class="details" id="details" hidden>
+<div class="scroll" id="scroll">
+<div class="intro"><h1 tabindex="-1" id="h2">Track details</h1><p>Tell us about you and your track.</p></div>
+<div class="player" id="player"><div class="ph"><b id="pname"></b><small id="pstate"></small></div>
+<div class="pc"><button type="button" id="play" aria-label="Play preview" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ic i-play" aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" /> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="ic i-pause" aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M9 4h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2z" /> <path d="M17 4h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2z" /> </svg></button><div class="wave" id="wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100"></div><small id="time">0:00</small></div><audio id="audio" preload="metadata"></audio></div>
+<h2>Artist and track</h2>
+<div class="two"><label>Artist name<input name="artist" type="text" placeholder="Mara Vale" required></label><label>Email<input name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="mara@example.com" required></label><label>Track title<input name="track_title" type="text" placeholder="Low Tide" required></label><div class="field">Genre<select name="genre" required><option value="">Choose a genre</option><option>Ambient</option><option>Electronic</option><option>Film score</option><option>Hip hop</option><option>Pop</option><option>Other</option></select></div></div>
+<div class="q"><p>How much AI did you use?</p><div class="radios"><label><input type="radio" name="ai" value="None" required>None</label><label data-tip="AI helped with some parts, like cleanup or one layer"><input type="radio" name="ai" value="Some" required>Some</label><label data-tip="AI made most of what you hear"><input type="radio" name="ai" value="Mostly" required>Mostly</label></div></div>
+<fieldset id="aiw" hidden disabled><label>Where did you use AI?<input name="ai_where" type="text" placeholder="Cleaning up noise in field recordings" required></label></fieldset>
+<h2>Credits and rights</h2>
+<div class="split q"><p>Did anyone else work on it?</p><div class="seg"><label><input type="radio" name="others" value="yes">Yes</label><label><input type="radio" name="others" value="no" checked>No</label></div></div>
+<fieldset id="ppl" hidden disabled><div class="two person"><label>Name<input name="person" type="text" placeholder="Eli Park" required></label><label>What they did<input name="role" type="text" placeholder="Producer" required></label></div><button type="button" class="link" id="add"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic " aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 5l0 14" /> <path d="M5 12l14 0" /> </svg>Add a person</button></fieldset>
+<div class="split q"><p>Did you use a sample or someone else’s beat?</p><div class="seg"><label><input type="radio" name="sample" value="yes">Yes</label><label><input type="radio" name="sample" value="no" checked>No</label></div></div>
+<fieldset id="perm" hidden disabled><label class="up" data-tip="A PDF or image showing you can use the sample">Permission file<span><em data-empty="Choose file">Choose file</em><u><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic " aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 9l5 -5l5 5" /> <path d="M12 4l0 12" /> </svg>Browse</u></span><input type="file" name="permission" accept=".pdf,image/*" required></label></fieldset>
+<label class="own"><input type="checkbox" name="own" required>I own this track, or everyone who does said I can send it</label>
+<h2>Additional details (optional)</h2>
+<div class="cover" id="cover">
+<label class="pick"><span class="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><img id="coverImg" alt=""></span><span class="ct"><b>Cover art</b><small id="coverName" aria-live="polite">Choose an image</small></span><input type="file" name="cover" accept="image/*"></label>
+<button type="button" id="coverX" aria-label="Remove cover art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<label>About this track <small id="count">0 / 500</small><textarea name="about" maxlength="500" rows="3" placeholder="What is the story behind it?"></textarea></label>
+<label>Link to your work<input name="link" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="www.yoursite.com" pattern="\s*(https?:\/\/)?[^\s\/.]+(\.[^\s\/.]+)+([\/?#]\S*)?\s*" title="Enter a web address, like www.yoursite.com"></label>
+<label class="up" data-tip="One .zip with each part as its own file">Stems (separate parts)<span><em data-empty="Choose file">Choose file</em><u><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic " aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 9l5 -5l5 5" /> <path d="M12 4l0 12" /> </svg>Browse</u></span><input type="file" name="stems" accept=".zip"></label>
+</div>
+<div class="foot"><span id="msg" role="status"></span><button type="button" class="btn browse back" id="back">Back</button><button type="submit" class="btn next">Next <img src="assets/arrow.svg" alt=""></button></div>
+</section>
+<section class="details" id="review" hidden><div class="scroll" id="rscroll"><div class="intro"><h1 tabindex="-1" id="h3">Review</h1><p>Check your answers before sending.</p></div>
+<div class="mix"><div class="pv"><div class="pvart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><img id="pvimg" alt="Cover art" hidden></div><div><h2 id="pvtitle"></h2><p id="pvartist"></p></div></div>
+<div id="slot"></div></div>
+<div class="gh"><h2>File details</h2></div><p class="src" id="src" role="status"></p><dl id="info"></dl><p class="rate" id="rate" hidden>This MP3 is under 320 kbps. You can still submit it, but a 320 kbps MP3 or a WAV will sound better if you have one.</p>
+<div id="summary"></div>
+<div class="consent"><div><b id="ctl">Let Kuro train its AI on my track</b><p id="ctd">Your choice. It won’t change our decision.</p></div><span aria-hidden="true" class="onoff">Off</span><input type="checkbox" role="switch" name="ai_training" id="train" aria-labelledby="ctl" aria-describedby="ctd"></div>
+<label class="own"><input type="checkbox" name="confirmed" id="sure" aria-required="true">I’ve checked everything above. The files and details are correct.</label>
+</div><div class="foot"><button type="button" class="btn browse back" id="back2">Back</button><button type="button" class="btn next" id="send" disabled>Submit track</button></div>
+<div class="sent" id="sent" hidden><h1 tabindex="-1">Track submitted</h1>
+<div class="reveal"><div id="cardbox"><canvas id="pass" width="900" height="1240" role="img"></canvas></div></div>
+<p id="sentmsg" role="status"></p><div class="acts"><button type="button" class="btn next" id="save">Download card</button><button type="button" class="btn again" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit another</button></div></div></section>
+    </div>
+<div class="chip" id="chip" role="status" hidden><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic spin" aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M7 12a5 5 0 0 1 5 -5" /> <path d="M12 17a5 5 0 0 0 5 -5" /> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic check" aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M9 11l3 3l8 -8" /> <path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9" /> </svg></span><div><b id="cname"></b><small id="cstate"></small></div><i id="cfill"></i></div>
+  </form>
+</main>
+<script src="script.js?v=61"></script>
+<script src="card.js?v=61"></script>
+</body>
+</html>
