@@ -436,40 +436,18 @@ html .scroll .wave:active{cursor:var(--cur-hold)!important}
 /* submission card */
 .sent{justify-content:flex-start;overflow-y:auto;min-height:0}
 .sent>*{flex:none}
-.reveal{animation:none!important;opacity:0;flex:1 1 0!important;min-height:240px;width:100%;display:grid;place-items:center;container-type:size;animation:reveal 1s cubic-bezier(.32,.72,0,1) both}
-#cardbox{width:min(300px,100cqw,68cqh);position:relative;overflow:hidden;border-radius:var(--radius);box-shadow:0 18px 50px #c6adff38;transition:transform .3s cubic-bezier(.32,.72,0,1)}
-#pass{display:block;width:100%;height:auto}
-#cardbox::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 560px at var(--mx,50%) var(--my,30%),#ffffffe6 0,#ffffffa6 18%,#ffffff59 36%,#ffffff1a 55%,#1b12301f 74%,#1b123059 100%);mix-blend-mode:soft-light;opacity:0;transition:opacity .5s,--mx .25s ease-out,--my .25s ease-out}
-#cardbox:hover::after{opacity:1}
-@keyframes reveal{from{opacity:0;transform:perspective(900px) translateY(32px) rotateY(-70deg) scale(.9)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.reveal,#cardbox::after{animation:none}}
 .sent{gap:10px;padding:12px 16px}
 .sent h1{font-size:22px}
 .sent p{font-size:13px;line-height:1.45;max-width:360px}
 
-/* holographic foil, float and side-by-side actions */
-#cardbox.live{animation:float 5s ease-in-out infinite}
-#cardbox::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,#ff5fd2,#ffe66d,#5dffc0,#59c8ff,#b56bff,#ff5fd2) 0 0/300% 300%;mix-blend-mode:overlay;opacity:.1;animation:foil 8s ease-in-out infinite alternate}
-#cardbox::after{z-index:2}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
-@keyframes foil{to{background-position:100% 100%}}
 .acts{display:flex;justify-content:center;gap:10px;width:100%;max-width:360px}
 .acts .btn{flex:1;min-width:0;height:44px;margin:0;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;white-space:nowrap}
 .acts .again{background:#c6adff24;border:0;border-radius:var(--radius);color:var(--text);transition:background-color var(--t)}
 .acts .again:hover{background:#c6adff40}
 .acts svg{width:16px;height:16px;flex:none}
-@media (prefers-reduced-motion:reduce){#cardbox,#cardbox::before{animation:none}}
 #sentmsg,.acts{opacity:0}
 /* bigger card, holographic rim, everything centred as one group */
 .sent{justify-content:safe center;gap:14px}
-.reveal{flex:0 1 min(500px,calc((100vw - 64px) * 1.38))!important;max-width:none}
-#cardbox{width:min(350px,100cqw,calc((100cqh - 24px) * .722));padding:5px;background:linear-gradient(135deg,#fff,#aeb2bd 18%,#eef0f5 34%,#8d919e 52%,#f7f8fb 68%,#a5a9b6 84%,#fff);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px #6d7180,0 16px 44px #0006}
-#cardbox.live{animation:float 5s ease-in-out infinite}
-#cardbox::before{inset:5px}
-@media (min-width:700px) and (max-height:760px){#cardbox{width:min(350px,100cqw,calc((100cqh - 24px) * .722),calc((100dvh - 290px) * .722))}.reveal{flex-basis:calc(100dvh - 270px)!important}}
-@property --mx{syntax:'<length-percentage>';inherits:true;initial-value:50%}
-@property --my{syntax:'<length-percentage>';inherits:true;initial-value:30%}
-#cardbox{transition:transform .3s cubic-bezier(.32,.72,0,1),--mx .25s ease-out,--my .25s ease-out}
 
 /* fit the whole app to the viewport: phones, tablets (both ways) and desktop */
 html{background:var(--bg)}
@@ -483,9 +461,6 @@ body::before{inset:0 0 auto;height:100lvh}
   #stepUpload{min-height:0;width:100%;overflow-y:auto}
 .sent{overflow-x:hidden;overscroll-behavior:contain;width:100%}
 .scroll{overscroll-behavior:contain}
-.reveal{flex:0 1 500px!important;min-height:200px!important}
-#cardbox{width:min(350px,100cqw,calc((100cqh - 24px) * .722))!important}
-@media (hover:none){#cardbox:hover::after{opacity:0}}
 @media (max-width:600px){
   .header{transition:transform .35s cubic-bezier(.32,.72,0,1),margin .35s cubic-bezier(.32,.72,0,1)}
   .header.away{transform:translateY(-100%);margin-bottom:calc(-1 * var(--hh,64px))}
@@ -496,7 +471,7 @@ body::before{inset:0 0 auto;height:100lvh}
   #stepUpload{gap:12px!important}
   #stepUpload .drop-inner{gap:10px;padding:16px}
 }
-@media (max-height:519px){.header{position:relative}#cardbox{width:min(230px,100cqw)!important}}
+@media (max-height:519px){.header{position:relative}}
 #stepUpload{justify-content:safe center}
 #stepUpload>*{flex-shrink:0}
 @media (max-width:600px) and (max-height:700px){
@@ -507,7 +482,6 @@ body::before{inset:0 0 auto;height:100lvh}
 }
 @media (max-height:519px){
   .header{position:relative}
-  #cardbox{width:min(230px,100cqw)!important}
 }
 @media (max-width:600px) and (max-height:660px){.disc{width:60px;height:60px}#stepUpload h1{font-size:22px}}
 
@@ -644,3 +618,60 @@ body::after{content:"";position:fixed;inset:-100px;z-index:-1;pointer-events:non
 
 /* a tiny blurred preview shows while the photo loads */
 .art{background:url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBQCdASoQACwAPs1SokunpKMhtVgIAPAZiWYAxyaDLprAMMEz8pR/AJH6Tycpo+1bN/edx0AA/vylqCsERKuKnvW7I2CMrEWRF7+cAgMaupWrzl5K0Ph4MMa2SW0jKbvUlI0qqulvgfzlouiu1ostieMjC/IHqITstBRRayLJ+CLJ+uwg7Vu72pc+jnPccr4TtgkQdjihShR1hW2p8QazKUY+42U0EK5MOhH6/vQnaYXu8y1GnUB5h9ZUnk37TdicOV9EiXZwh5dpDPRoDc4Tol8fftd4bQLxkjZfA3CJLTQROsAAAA==) bottom/cover;border-radius:var(--radius)}
+
+/* Final submission • layers share the camera's 900 × 1240 coordinate space. */
+.sent p{overflow-wrap:anywhere}
+.sent [hidden]{display:none!important}
+.reveal{width:100%;flex:0 1 510px;min-height:234px;display:grid;place-items:center;position:relative;isolation:isolate;container-type:size;opacity:0}
+.reveal.arrive{opacity:1}
+.press-anchor{position:relative;width:min(350px,97cqw,calc((100cqh - 20px) * .7258));aspect-ratio:900/1240;perspective:1100px}
+#cardbox{position:absolute;inset:0;transform-style:preserve-3d;border-radius:5.33% / 3.87%;box-shadow:0 16px 28px -9px #05020e88,0 2px 8px #110d2240}
+#cardbox>*{position:absolute;pointer-events:none;display:block}
+#cardbox .rim{inset:0;border-radius:inherit;background:linear-gradient(162deg,#635678,#fff 13%,#9a91c7 26%,#403951 46%,#ddd9ff 70%,#77728b 86%,#fff)}
+#pass{width:100%;height:100%;inset:0;transform:translateZ(.1px)}
+#record{left:38.8889%;top:15.80645%;width:54.2222%;border-radius:50%;box-shadow:0 4px 8px #190e375c;transform:translateZ(1.6px)}
+#sleeve{left:7.1111%;top:14.91935%;width:56.6667%;border-radius:1.2%;box-shadow:2px 5px 11px #15082965,1px 1px 2px #170c3155;transform:translateZ(3px)}
+.varnish{inset:0;overflow:hidden;border-radius:inherit;transform:translateZ(3.2px)}
+.varnish:before{content:"";position:absolute;inset:0}
+.varnish:before{background:linear-gradient(112deg,transparent 24%,#b4aaff12 32%,#aafdff40 39%,#fff9 47%,#fff3 50%,#ffbaff40 54%,transparent 71%);opacity:0}
+.gleam{position:absolute;inset:-50%;background:radial-gradient(ellipse closest-side,#ffffff4a,#c5faff21 33%,transparent 75%);opacity:0;transition:opacity .22s ease-out}
+.lit .gleam{opacity:1}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .ready #cardbox,.ready .gleam{will-change:transform}
+}
+.reveal:before,.reveal:after{content:"";position:absolute;pointer-events:none;opacity:0}
+.reveal:before{inset:-16% -16%;background:radial-gradient(ellipse,#e8deff 0%,#9463ff94 37%,#7854ff30 54%,transparent 72%)}
+.reveal:after{width:120%;height:28%;background:radial-gradient(ellipse,#fff 0%,#dffaff9c 4%,#adbaff36 9%,transparent 51%);transform:rotate(-9deg)}
+.press-glint{width:24%;aspect-ratio:1;top:-8.5%;left:61%;transform:translateZ(4px);opacity:0;background:radial-gradient(circle,#fff 2%,#fff7 9%,#cdaaff44 22%,transparent 66%)}
+.press-glint:after{content:"";position:absolute;inset:0;background:white;clip-path:polygon(50% 0,53% 41%,59% 47%,100% 50%,59% 53%,53% 59%,50% 100%,47% 59%,41% 53%,0 50%,41% 47%,47% 41%)}
+.press-glint.last{top:auto;bottom:-6%;left:8%;width:17%}
+@media (prefers-reduced-motion:no-preference){
+  .arrive:before{animation:pressLight 1.95s ease-out both}
+  .arrive:after{animation:pressFlash .72s 0s ease-out both}
+  .arrive #cardbox{animation:pressTurn 1.52s backwards}
+  .arrive #record{animation:pressSlide .84s .64s cubic-bezier(.29,0,.16,1) backwards}
+  .arrive .varnish:before{animation:pressSweep .98s .26s cubic-bezier(.26,.6,.3,1) both}
+  .arrive .press-glint{animation:pressGlint .72s .69s ease-in-out both}
+  .arrive .press-glint.last{animation-delay:1.06s}
+}
+@keyframes pressTurn{
+  0%{transform:translateY(10%) rotateZ(-9deg) rotateX(10deg) rotateY(-89deg) scale(.63);animation-timing-function:cubic-bezier(.34,.04,.18,1)}
+  62%{transform:translateY(-1%) rotateZ(1.1deg) rotateX(-2deg) rotateY(5deg) scale(1.009);animation-timing-function:cubic-bezier(.36,0,.24,1)}
+  100%{transform:translateY(0) rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale(1)}
+}
+@keyframes pressSlide{from{transform:translate3d(-56.35%,0,1.6px)}to{transform:translate3d(0,0,1.6px)}}
+@keyframes pressSweep{0%{opacity:0;transform:translateX(-95%)}35%{opacity:.88}100%{opacity:0;transform:translateX(110%)}}
+@keyframes pressLight{0%{opacity:0;transform:scale(.45)}30%{opacity:1;transform:scale(1.1)}100%{opacity:.28;transform:scale(1)}}
+@keyframes pressFlash{0%,100%{opacity:0;scale:.3}32%{opacity:1;scale:1.15}}
+@keyframes pressGlint{0%,100%{opacity:0;transform:translateZ(4px) scale(0) rotate(-32deg)}40%{opacity:1;transform:translateZ(4px) scale(1) rotate(9deg)}}
+@media(max-width:420px){.sent{padding-inline:2px;gap:10px}.acts{gap:6px}.acts .btn{padding-inline:4px;font-size:13px}}
+@media(max-height:540px){.reveal{flex-basis:330px}.press-anchor{max-width:224px}}
+
+
+/* Once the LP seats, move a single face and a pre-painted highlight. */
+.ready #cardbox{transform-style:flat}
+.ready #cardbox .rim,.ready #record,.ready #sleeve{display:none}
+.ready #pass,.ready .varnish{transform:none}
+.ready .varnish:before{display:none}
+.ready .gleam{inset:-15%;background:radial-gradient(ellipse closest-side,#ffffff46,#c5faff1f 38%,transparent 85%)}
+body:has(#sent:not([hidden]))::after{animation-play-state:paused}

@@ -7,7 +7,7 @@
 <link rel="preload" href="assets/art.webp" as="image" media="(min-width:801px)" fetchpriority="high">
 <title>Upload your track · Kuro</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=62">
+<link rel="stylesheet" href="styles.css?v=68">
 <style>html{background:#151418}body{transition:opacity .35s ease}html.loading body{opacity:0}</style>
 <script>
 // show the page once its images and fonts are ready, and never wait more than 5 seconds
@@ -109,13 +109,23 @@
 <label class="own"><input type="checkbox" name="confirmed" id="sure" aria-required="true">I’ve checked everything above. The files and details are correct.</label>
 </div><div class="foot"><button type="button" class="btn browse back" id="back2">Back</button><button type="button" class="btn next" id="send" disabled>Submit track</button></div>
 <div class="sent" id="sent" hidden><h1 tabindex="-1">Track submitted</h1>
-<div class="reveal"><div id="cardbox"><canvas id="pass" width="900" height="1240" role="img"></canvas></div></div>
+<div class="reveal">
+  <div class="press-anchor">
+    <div id="cardbox" role="img">
+      <i class="rim" style="transform:translateZ(-5px)"></i><i class="rim" style="transform:translateZ(-4px)"></i><i class="rim" style="transform:translateZ(-3px)"></i><i class="rim" style="transform:translateZ(-2px)"></i><i class="rim" style="transform:translateZ(-1px)"></i>
+      <canvas id="pass" width="1" height="1"></canvas>
+      <canvas id="record" width="1" height="1"></canvas>
+      <canvas id="sleeve" width="1" height="1"></canvas>
+      <i class="varnish"><i class="gleam"></i></i><i class="press-glint"></i><i class="press-glint last"></i>
+    </div>
+  </div>
+</div>
 <p id="sentmsg" role="status"></p><div class="acts"><button type="button" class="btn next" id="save">Download card</button><button type="button" class="btn again" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Submit another</button></div></div></section>
     </div>
 <div class="chip" id="chip" role="status" hidden><span class="ci"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic spin" aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M7 12a5 5 0 0 1 5 -5" /> <path d="M12 17a5 5 0 0 0 5 -5" /> </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ic check" aria-hidden="true" > <path stroke="none" d="M0 0h24v24H0z" fill="none"/> <path d="M9 11l3 3l8 -8" /> <path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9" /> </svg></span><div><b id="cname"></b><small id="cstate"></small></div><i id="cfill"></i></div>
   </form>
 </main>
-<script src="script.js?v=61"></script>
-<script src="card.js?v=61"></script>
+<script src="script.js?v=64"></script>
+<script src="card.js?v=67"></script>
 </body>
 </html>

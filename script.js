@@ -242,6 +242,7 @@ function flash(head, next) {
   mark.animate({opacity: [0, 1, 1, 0], offset: [0, .15, .55, 1]}, {duration: 1400, easing: 'ease-out'}).onfinish = () => mark.remove();
 }
 function review() {
+  preparePress();
   const data = new FormData(form), val = k => { const v = data.get(k); return String(v?.name ?? v ?? '').trim(); };
   const yes = k => val(k) === 'yes' ? 'Yes' : 'No';
   const people = data.getAll('person').map((p, i) => `${p}, ${data.getAll('role')[i]}`).join('\n');
